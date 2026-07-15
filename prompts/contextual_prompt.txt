@@ -1,0 +1,19 @@
+We have an existing Python project. Please add the following behavior to the project in `loan_approval_system/`.
+
+Existing files and contracts:
+- `loan_approval_system/loan.py`: defines `LoanApplication` (frozen dataclass), `LoanApprovalEngine`, `LoanDecision`, `RuleResult`, and `Rule` protocol.
+- `loan_approval_system/rules.py`: intended to hold underwriting rule callables.
+- `tests/test_loan.py`: pytest tests for `LoanApprovalEngine`.
+
+Task:
+1. In `loan_approval_system/rules.py`, implement three rule functions:
+   - `minimum_credit_score_rule` – reject if credit score < 580; adjust rate -0.5% for >= 750, -0.25% for 650-749.
+   - `employment_status_rule` – reject if `EmploymentStatus.UNEMPLOYED`; increase rate +0.25% for `SELF_EMPLOYED`.
+   - `loan_to_value_rule` – reject if LTV > 90%; increase rate +0.5% for LTV > 80%.
+2. Add `default_rules()` returning these functions in the intended order.
+3. In `loan_approval_system/loan.py`, ensure `LoanApprovalEngine.evaluate` applies the rules, computes final interest rate, enforces max DTI (43%) and max LTV (90%), and calculates max affordable loan and monthly payment using the amortization formula.
+4. Add `tests/test_loan.py` tests for: approved qualified applicant, rejected low credit, rejected unemployed, rejected excessive DTI, and LTV rate adjustment.
+5. Add `loan_approval_system/app.py` CLI that loads a JSON file and prints the decision.
+6. Add `loan_approval_system/sample_data.json` with one approved example.
+
+Do not rename existing modules or change the `LoanApplication`/`LoanDecision`/`RuleResult` signatures. Keep the package importable as `loan_approval_system`.

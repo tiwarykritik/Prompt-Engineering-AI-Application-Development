@@ -1,0 +1,10 @@
+{
+  "applicant_name": "Jane Doe",
+  "annual_income": 120000,
+  "credit_score": 760,
+  "loan_amount": 350000,
+  "property_value": 500000,
+  "term_years": 30,
+  "existing_monthly_debt": 800,
+  "employment_status": "full_time"
+}

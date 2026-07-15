@@ -1,0 +1,13 @@
+Write a Python 3 command-line loan approval system using object-oriented design.
+
+Requirements:
+- Represent a loan application with: applicant name, annual income, credit score, loan amount, property value, loan term in years, existing monthly debt, and employment status.
+- Build a LoanApprovalEngine that evaluates applications using rules for:
+  - minimum credit score (580)
+  - debt-to-income ratio (43% max)
+  - loan-to-value ratio (90% max, with a rate increase for LTV > 80%)
+  - employment status (reject unemployed; adjust rate for self-employed)
+- Return an approved/rejected decision, interest rate, monthly payment, and max affordable loan.
+- Include a CLI that accepts a JSON file of application data.
+- Include pytest unit tests.
+- Use dataclasses and type hints.
